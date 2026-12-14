@@ -19,7 +19,7 @@ export default async function FeedbackPage({
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <header className="mb-8 max-w-2xl space-y-3">
-        <p className="text-xs tracking-[0.14em] text-[var(--color-accent)] uppercase">Feedback</p>
+        <p className="text-xs tracking-[0.14em] text-[var(--color-accent)] uppercase">{t("eyebrow")}</p>
         <h1 className="font-display text-4xl tracking-tight">{t("title")}</h1>
         <p className="text-[var(--color-ink-soft)]">
           {t("lead")}
@@ -34,7 +34,7 @@ export default async function FeedbackPage({
           {entries.map((entry) => (
             <li key={entry.id} className="border-b border-[var(--color-line)] pb-4">
               <p className="mb-1 text-xs tracking-wide text-[var(--color-ink-soft)] uppercase">
-                {entry.stars}/5 · {entry.anonymous ? "Anonymous" : entry.userName || "User"} ·{" "}
+                {entry.stars}/5 · {entry.anonymous ? t("anonymous") : entry.userName || t("user")} ·{" "}
                 {new Date(entry.at).toLocaleDateString(locale)}
               </p>
               <p>{entry.message}</p>

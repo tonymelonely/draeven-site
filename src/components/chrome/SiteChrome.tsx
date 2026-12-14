@@ -165,8 +165,12 @@ export function SiteChrome({ searchItems, userName, isAdmin }: Props) {
                 body={mega("apiBody")}
                 hint={mega("shortcutApi")}
               />
-              <MegaLink href="/reference/core" title="@draeven/core" body="Commands & Start" />
-              <MegaLink href="/reference/bridge" title="@draeven/bridge" body="Owner desk" />
+              <MegaLink
+                href="/reference/core"
+                title="@draeven/core"
+                body={locale === "nl" ? "Commando's en Start" : "Commands and Start"}
+              />
+              <MegaLink href="/reference/bridge" title="@draeven/bridge" body="Draeven Desk" />
             </MegaItem>
 
             <NavLink

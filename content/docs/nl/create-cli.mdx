@@ -6,34 +6,43 @@ order: 3
 
 `create-draeven` zet een bot neer: config, TypeScript, commando's, een events-map en de scripts die compileren en starten. Je hebt **Node.js 20+** nodig. De bins zijn `create-draeven` en `draeven`. Beide draaien dezelfde CLI.
 
-Het enige commando is `init`. Een mapnaam is optioneel. De vlaggen zijn `--commands`, `--events` en `--with-dashboard`.
+Het commando is `init`. Een mapnaam is optioneel, en je mag het woord `init` weglaten. De vlaggen zijn `--commands`, `--events` en `--with-dashboard`.
 
-<Note>Afgestemd op @draeven/core **0.1.9**. Veldnamen op deze pagina horen bij die release.</Note>
+<Note>create-draeven **0.1.10** schrijft `@draeven/core` **^0.1.9**. `--with-dashboard` voegt `@draeven/bridge` **^0.1.0** toe. `@draeven/discord` **0.1.5** komt mee via core. Dat is niet één versie voor de hele stack.</Note>
 
 ## Aanroepen
 
-`npm create draeven@latest` zonder extra argumenten draait `init` in de huidige map.
+Canonieke vorm:
 
 ```bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 pnpm install
 pnpm start
 ```
 
-`npm create` geeft argumenten door aan de bin. Het eerste argument moet `init` zijn. Zet `--` vóór `init` als je ook vlaggen meegeeft, anders eet npm ze op.
+`npm create draeven@latest` zonder extra argumenten vult de huidige map. De expliciete vorm doet hetzelfde:
 
 ```bash
-npm create draeven@latest -- init my-bot --commands ./src/slash --events ./src/events --with-dashboard
+npm create draeven@latest -- init my-bot
+npx create-draeven init my-bot
+draeven init my-bot
 ```
 
-Dezelfde regel als het pakket geïnstalleerd is:
+npm eet vlaggen die vóór `--` staan. Zet `--` vóór de vlaggen:
+
+```bash
+npm create draeven@latest my-bot -- --commands ./src/slash --events ./src/events --with-dashboard
+```
+
+Directe bin, zonder extra `--`:
 
 ```bash
 draeven init my-bot --commands ./src/slash --events ./src/events --with-dashboard
+draeven my-bot --with-dashboard
 ```
 
-Alles behalve `init` print de usage-regel en stopt. `draeven init` zonder map schrijft in de huidige map.
+Een onbekende vlag, een vlag zonder waarde, twee mapnamen, of een gereserveerd woord zoals `build` print usage en stopt met code 1. `--help` print usage en stopt met code 0. `draeven init` zonder map schrijft in de huidige map. Een tweede run overschrijft bestaande bestanden niet.
 
 ## Bestanden
 
@@ -93,6 +102,7 @@ Init vult gaten. Het voegt `@draeven/bridge` niet toe aan een `package.json` die
 
 ## Valkuilen
 
-- `npm create draeven@latest my-bot` is geen `init`. De CLI stopt met de usage-regel. Geef eerst `init` mee.
+- `npm create draeven@latest my-bot --with-dashboard` laat de vlag vallen, omdat npm hem opeet. Gebruik `my-bot -- --with-dashboard`.
+- Gereserveerde woorden (`build`, `start`, `dev`, `desk`, …) zijn geen mapnaam. `draeven init build` maakt wel een map `build`.
 - Een commandopad buiten `src/` en `dist/` configureert toch `./dist/commands`. Geef `./src/...` mee als de bronmap afwijkt. `--events` gebruikt dezelfde terugval.
 - De scaffold is ESM. Node 20 is de ondergrens in `engines`. Compileer hem niet naar CommonJS.

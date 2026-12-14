@@ -48,6 +48,7 @@ const bot = await Start({
 | `guard` | The object `guard({...})` returns. Keeps the process alive and logs failures. |
 | <Explain topic="start-alone">`alone`</Explain> | Default `"ask"`. Also `true` or `false`. See [One process](/docs/alone). |
 | <Explain topic="start-autoDefer">`autoDefer`</Explain> | Default **2000 ms**. `false` turns it off. A number is clamped to **500–2500** ms. |
+| `console` | Default `"tty"`. Type `stop` and press Enter when stdin is a terminal. `false` leaves stdin to the host. `SIGINT` and `SIGTERM` still shut down. |
 
 Defaults when you omit them: `intents` `0`, `watch` `false`, `alone` `"ask"`, `autoDefer` `2000`.
 
@@ -85,6 +86,12 @@ await Start({
   intents: intentsFor("ready"),
 });
 ```
+
+## Shutdown
+
+On a terminal, type `stop` and press Enter. The line must be only that word (`stop`, `STOP`, and ` stop ` all work). A sentence that merely contains “stop” does nothing. Ctrl+C (`SIGINT`) and `SIGTERM` call the same shutdown: gateway close, watcher stop, lock file removed, and Draeven Desk / bridge sockets closed. A second request does not run cleanup twice. The log line is `[Draeven] Stopping gracefully...`. Exit code is 0.
+
+`console: false` skips the stdin reader. Use it when PM2, systemd, a test runner, or a pipe owns stdin. Those hosts should send `SIGTERM`. Hot-reload does not add a second reader.
 
 ## Auto-defer
 

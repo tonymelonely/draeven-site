@@ -9,7 +9,7 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   const session = await readSession();
-  let body: { stars?: unknown; message?: unknown; anonymous?: unknown };
+  let body: { stars?: unknown; message?: unknown; anonymous?: unknown; locale?: unknown };
 
   try {
     body = (await request.json()) as typeof body;
@@ -20,15 +20,23 @@ export async function POST(request: NextRequest) {
   const stars = Number(body.stars);
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const anonymous = !session || body.anonymous === true;
+  const dutch = body.locale === "nl";
 
   if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
-    return NextResponse.json({ error: "Stars must be 1–5." }, { status: 400 });
+    return NextResponse.json(
+      { error: dutch ? "Sterren moeten 1–5 zijn." : "Stars must be 1–5." },
+      { status: 400 }
+    );
   }
 
   const minLen = message.startsWith("[doc]") ? 6 : 8;
   if (message.length < minLen || message.length > 2000) {
     return NextResponse.json(
-      { error: `Message must be ${minLen}–2000 characters.` },
+      {
+        error: dutch
+          ? `Het bericht moet ${minLen}–2000 tekens zijn.`
+          : `Message must be ${minLen}–2000 characters.`,
+      },
       { status: 400 }
     );
   }

@@ -11,12 +11,14 @@ Install Draeven when you are starting a bot or adding the framework to an existi
 `create-draeven` writes `draeven.config.js`, `src/main.ts`, a `ping` command, and the scripts below.
 
 ```bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 pnpm install
 pnpm build
 pnpm start
 ```
+
+`pnpm dev` is the hot-reload loop. In an interactive terminal, type `stop` and press Enter to shut down. Ctrl+C and `SIGTERM` use the same path. A service manager does not write to stdin. Explicit alternative: `npm create draeven@latest -- init my-bot`.
 
 | Script | What it runs |
 |--------|----------------|
@@ -25,10 +27,12 @@ pnpm start
 | `pnpm watch` | `tsc -w` only |
 | `pnpm dev` | one build, then `tsc -w` plus the bot |
 
-### Owner desk
+### Draeven Desk
+
+Draeven Desk is the optional operations UI from `@draeven/bridge`. The flag is `--with-dashboard`.
 
 ```bash
-npm create draeven@latest -- init my-bot --with-dashboard
+npm create draeven@latest my-bot -- --with-dashboard
 ```
 
 That adds `@draeven/bridge`, `pnpm desk`, and desk env vars. See [Bridge & desk](/docs/bridge-desk).
@@ -36,7 +40,7 @@ That adds `@draeven/bridge`, `pnpm desk`, and desk env vars. See [Bridge & desk]
 ### Commands folder
 
 ```bash
-npm create draeven@latest -- init my-bot --commands ./src/slash
+npm create draeven@latest my-bot -- --commands ./src/slash
 ```
 
 The config still points at the compiled `dist/` mirror of that path. Flags, the file list, and the `init` argument are on [create-draeven CLI](/docs/create-cli).

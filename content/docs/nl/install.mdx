@@ -11,12 +11,14 @@ Installeer Draeven als je een bot start of het framework aan een bestaand Node-p
 `create-draeven` schrijft `draeven.config.js`, `src/main.ts`, een `ping`-commando en de scripts hieronder.
 
 ```bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 pnpm install
 pnpm build
 pnpm start
 ```
+
+`pnpm dev` is de hot-reload-lus. In een interactieve terminal typ je `stop` en druk je op Enter. Ctrl+C en `SIGTERM` doen dezelfde shutdown. Een process manager schrijft niet naar stdin. Expliciet alternatief: `npm create draeven@latest -- init my-bot`.
 
 | Script | Wat het doet |
 |--------|----------------|
@@ -25,18 +27,20 @@ pnpm start
 | `pnpm watch` | alleen `tsc -w` |
 | `pnpm dev` | één build, daarna `tsc -w` plus de bot |
 
-### Owner-desk
+### Draeven Desk
+
+Draeven Desk is de optionele beheer- en operationsinterface die via `@draeven/bridge` wordt geleverd. De vlag is `--with-dashboard`.
 
 ```bash
-npm create draeven@latest -- init my-bot --with-dashboard
+npm create draeven@latest my-bot -- --with-dashboard
 ```
 
-Dat voegt `@draeven/bridge`, `pnpm desk` en desk-variabelen toe. Zie [Bridge en desk](/docs/bridge-desk).
+Dat voegt `@draeven/bridge`, `pnpm desk` en Desk-variabelen toe. Zie [Bridge en desk](/docs/bridge-desk).
 
 ### Commando-map
 
 ```bash
-npm create draeven@latest -- init my-bot --commands ./src/slash
+npm create draeven@latest my-bot -- --commands ./src/slash
 ```
 
 De config wijst nog steeds naar de gecompileerde `dist/`-spiegel van dat pad. Vlaggen, de bestandslijst en het `init`-argument staan bij [create-draeven CLI](/docs/create-cli).

@@ -1,5 +1,8 @@
-/** Core package version these guides describe. */
+/** Package versions these guides describe. They are not one stack version. */
 export const DOCS_CORE_VERSION = "0.1.9";
+export const DOCS_DISCORD_VERSION = "0.1.5";
+export const DOCS_BRIDGE_VERSION = "0.1.0";
+export const DOCS_CREATE_VERSION = "0.1.10";
 
 /**
  * Declared @draeven/core pin the site claims to match.
@@ -33,9 +36,12 @@ export type DocExtras = {
   aliases?: string[];
 };
 
-const core = (hash: string, label: string): DocApiLink => ({
-  label,
-  href: `/reference/core${hash}`,
+/** Deep-link to a @draeven/core export (or the package root when `symbol` is empty). */
+const core = (symbol: string, label?: string): DocApiLink => ({
+  label: label ?? (symbol || "@draeven/core"),
+  href: symbol
+    ? `/reference/core/${encodeURIComponent(symbol)}`
+    : `/reference/core`,
 });
 
 /**
@@ -68,7 +74,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   quickstart: {
     related: ["commands", "replies", "recipes"],
     nextStep: "commands",
-    api: [core("", "Start"), core("", "command")],
+    api: [core("Start"), core("command")],
     aliases: ["ping", "hello world", "first bot"],
   },
   "project-layout": {
@@ -79,7 +85,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   "start-options": {
     related: ["config", "events-intents", "press-handlers", "alone", "hot-reload-guard"],
     nextStep: "recipes",
-    api: [core("", "Start"), core("", "use")],
+    api: [core("Start"), core("use")],
     aliases: ["Start", "watch", "autoDefer", "alone", "guildId", "uses", "use()"],
   },
   recipes: {
@@ -90,7 +96,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   config: {
     related: ["project-layout", "start-options", "events-intents", "press-handlers", "deploy"],
     nextStep: "commands",
-    api: [core("", "readConfig")],
+    api: [core("readConfig")],
     aliases: ["draeven.config", "commands folder", "events folder", "readConfig", "use"],
   },
   rules: {
@@ -106,25 +112,25 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   commands: {
     related: ["options", "subcommands", "replies", "permissions"],
     nextStep: "options",
-    api: [core("", "command")],
+    api: [core("command")],
     aliases: ["slash", "command()", "handler"],
   },
   options: {
     related: ["commands", "autocomplete", "lookups"],
     nextStep: "subcommands",
-    api: [core("", "text"), core("", "user")],
+    api: [core("text"), core("user")],
     aliases: ["text()", "user()", "number()", "choice"],
   },
   subcommands: {
     related: ["commands", "options", "permissions", "mod-actions"],
     nextStep: "context-menus",
-    api: [core("", "sub"), core("", "group")],
+    api: [core("sub"), core("group")],
     aliases: ["sub()", "group()", "nested"],
   },
   "context-menus": {
     related: ["commands", "replies", "embeds-layout"],
     nextStep: "autocomplete",
-    api: [core("", "userMenu"), core("", "messageMenu")],
+    api: [core("userMenu"), core("messageMenu")],
     aliases: ["userMenu", "messageMenu", "right click", "apps"],
   },
   autocomplete: {
@@ -150,7 +156,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   locales: {
     related: ["commands", "options", "lookups"],
     nextStep: "lookups",
-    api: [core("", "say"), core("", "withLocales")],
+    api: [core("say"), core("withLocales")],
     aliases: ["say()", "i18n", "translation", "withLocales"],
   },
   lookups: {
@@ -161,25 +167,25 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   "format-date": {
     related: ["lookups", "embeds-layout", "locales"],
     nextStep: "replies",
-    api: [core("", "formatDate")],
+    api: [core("formatDate")],
     aliases: ["formatDate", "Netherlands", "countries", "UTC date"],
   },
   replies: {
     related: ["pieces", "collectors", "embeds-layout", "rules"],
     nextStep: "pieces",
-    api: [core("", "command")],
+    api: [core("command")],
     aliases: ["reply", "wait", "edit", "followup", "defer", "ephemeral"],
   },
   pieces: {
     related: ["collectors", "press-handlers", "sku", "replies", "rules"],
     nextStep: "collectors",
-    api: [core("", "button"), core("", "row"), core("", "form")],
+    api: [core("button"), core("row"), core("form")],
     aliases: ["button", "menu", "form", "row", "people", "roles", "channels"],
   },
   sku: {
     related: ["pieces", "replies", "collectors"],
     nextStep: "collectors",
-    api: [core("", "sku")],
+    api: [core("sku")],
     aliases: ["sku", "premium", "purchase", "monetization"],
   },
   collectors: {
@@ -195,19 +201,19 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   "embeds-layout": {
     related: ["replies", "canvas", "pieces", "rules"],
     nextStep: "canvas",
-    api: [core("", "embed"), core("", "layout")],
+    api: [core("embed"), core("layout")],
     aliases: ["embed", "header", "breakline", "layout", "beside", "Components V2", "card"],
   },
   canvas: {
     related: ["embeds-layout", "replies"],
     nextStep: "polls",
-    api: [core("", "canvas")],
+    api: [core("canvas")],
     aliases: ["canvas", "png", "picture", "draw"],
   },
   polls: {
     related: ["replies", "events-intents"],
     nextStep: "mod-actions",
-    api: [core("", "poll")],
+    api: [core("poll")],
     aliases: ["poll", "vote"],
   },
   "mod-actions": {
@@ -218,7 +224,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   transcript: {
     related: ["replies", "start-options", "mod-actions"],
     nextStep: "events-intents",
-    api: [core("", "renderTranscript")],
+    api: [core("renderTranscript")],
     aliases: ["transcript", "html", "export chat"],
   },
   "events-intents": {
@@ -233,7 +239,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
       "sending-messages",
     ],
     nextStep: "gateway-events",
-    api: [core("", "intentsFor")],
+    api: [core("intentsFor")],
     aliases: [
       "intentsFor",
       "intentBits",
@@ -273,7 +279,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   "bot-handle": {
     related: ["start-options", "sending-messages", "presence", "discord-client"],
     nextStep: "discord-client",
-    api: [core("", "Start")],
+    api: [core("Start")],
     aliases: ["bot", "stop", "syncState", "onSync", "onEvent"],
   },
   "discord-client": {
@@ -290,19 +296,19 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   guard: {
     related: ["hot-reload-guard", "debugging", "start-options"],
     nextStep: "hot-reload-guard",
-    api: [core("", "guard")],
+    api: [core("guard")],
     aliases: ["guard", "via", "of", "formatUptime", "error guard"],
   },
   "hot-reload-guard": {
     related: ["guard", "start-options", "simulate", "debugging"],
     nextStep: "simulate",
-    api: [core("", "guard")],
+    api: [core("guard")],
     aliases: ["watch", "guard", "hot reload"],
   },
   simulate: {
     related: ["debugging", "advanced-api", "commands", "recipes"],
     nextStep: "alone",
-    api: [core("", "simulate")],
+    api: [core("simulate")],
     aliases: ["simulate", "unit test", "offline"],
   },
   alone: {
@@ -324,7 +330,7 @@ export const DOC_EXTRAS: Record<string, DocExtras> = {
   "advanced-api": {
     related: ["simulate", "discord-client", "collectors", "press-handlers", "cooldowns", "debugging"],
     nextStep: "known-limits",
-    api: [core("", "CooldownBook"), core("", "CollectorBook")],
+    api: [core("CooldownBook"), core("CollectorBook")],
     aliases: [
       "CooldownBook",
       "CollectorBook",

@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "Draeven",
-    "description": "Een Discord-framework vanaf nul — commands, events en een optionele owner-desk."
+    "description": "Een Discord-framework vanaf nul — commands, events en een optionele Draeven Desk."
   },
   "nav": {
     "home": "Start",
     "docs": "Documentatie",
     "api": "API",
     "roadmap": "Routekaart",
-    "feedback": "Terugkoppeling",
+    "feedback": "Feedback",
     "admin": "Beheer",
     "search": "Zoeken",
     "searchHint": "⌘K",
@@ -33,7 +33,7 @@
   },
   "mega": {
     "docsTitle": "Handleidingen",
-    "docsBody": "Van snelstart tot bridge-desk — stap voor stap.",
+    "docsBody": "Van snelstart tot Draeven Desk — stap voor stap.",
     "quickTitle": "Snelstart",
     "quickBody": "In vijf minuten van installatie naar online.",
     "commandsTitle": "Commando's",
@@ -47,20 +47,50 @@
   "home": {
     "eyebrow": "Beta-framework",
     "headline": "Discord-bots met één getypeerde ctx.",
-    "lead": "Declaratieve slash-commando's, gateway-events en een optionele owner-desk. Geen discord.js-client. Guild-SaaS staat apart — bouw het zelf, of koop het later.",
+    "lead": "Declaratieve slash-commando's, gateway-events en een optionele Draeven Desk. Geen discord.js-client. Guild-SaaS staat apart — bouw het zelf, of koop het later.",
     "ctaDocs": "Naar de documentatie",
     "ctaQuick": "Snelstart",
     "stackTitle": "Duidelijke lijn in de stack",
-    "stackBody": "Core schrijft bots. Bridge is een optionele ops-desk voor jouw proces. Een multi-tenant guild-dashboard zit niet in deze doos.",
+    "stackBody": "Core schrijft bots. Draeven Desk is de optionele beheer- en operationsinterface via @draeven/bridge. Een multi-tenant guild-dashboard zit niet in deze doos.",
     "featuresTitle": "Wat er in de beta zit",
     "featureCommands": "Declaratieve commando's",
     "featureCommandsBody": "Slash, groepen, menu's, autocomplete — één getypeerde ctx per handler.",
     "featureEvents": "Events en intents",
     "featureEventsBody": "CamelCase gateway-events met intentsFor().",
-    "featureBridge": "Owner bridge-desk",
+    "featureBridge": "Draeven Desk",
     "featureBridgeBody": "Embedded, bridge of desk — status en acties voor de bot die jij draait.",
     "featureDx": "Hot-reload en guard",
-    "featureDxBody": "Blijf verbonden terwijl commando's wijzigen; optionele error-guard."
+    "featureDxBody": "Blijf verbonden terwijl commando's wijzigen; optionele error-guard.",
+    "library": {
+      "scrollHint": "Scroll door de kasten",
+      "clickHint": "Klik een oplichtend boek in de kast",
+      "putBookBack": "Zet boek terug",
+      "readGuide": "Lees de gids",
+      "closingTitle": "Duidelijke lijn in de stack",
+      "closingBody": "Core schrijft bots. Draeven Desk is de optionele beheer- en operationsinterface via @draeven/bridge. Een multi-tenant guild-dashboard zit niet in deze doos.",
+      "chapters": {
+        "start": {
+          "spine": "Start",
+          "title": "Bot opstarten",
+          "body": "Eén Start()-aanroep koppelt token, guild, commands-map en optionele watch. Hot-reload houdt de gateway open terwijl je editeert."
+        },
+        "commands": {
+          "spine": "Commands",
+          "title": "Declaratieve commando's",
+          "body": "Slash, groepen, menu's, autocomplete — één getypeerde ctx per handler. Opties zijn builders, geen ruwe Discord-JSON."
+        },
+        "events": {
+          "spine": "Events",
+          "title": "Events en intents",
+          "body": "CamelCase gateway-handlers met intentsFor(). Draeven kiest de intent-bits zodat member- en message-events gewoon werken."
+        },
+        "bridge": {
+          "spine": "Bridge",
+          "title": "Draeven Desk",
+          "body": "Embedded, bridge of desk — status en acties voor de bot die jij draait. Guild-SaaS blijft een apart product."
+        }
+      }
+    }
   },
   "docs": {
     "title": "Documentatie",
@@ -114,7 +144,7 @@
     "empty": "Draai pnpm api:docs om API-JSON te genereren.",
     "members": "Leden",
     "back": "Alle packages",
-    "toc": "Inhoudsopgave",
+    "toc": "Op deze pagina",
     "typeParams": "Typeparameters",
     "signatures": "Signatures",
     "source": "Bron",
@@ -124,29 +154,50 @@
     "implements": "implements",
     "noMembers": "Geen geneste leden.",
     "symbolsCount": "{count} symbolen op topniveau · v{version}",
-    "guides": "Guides"
+    "guides": "Gidsen",
+    "filter": "Filter symbolen…",
+    "filterEmpty": "Geen symbolen die bij dat filter passen.",
+    "jumpSections": "Naar sectie",
+    "browseLead": "Scan op soort, filter op naam, open daarna een symbool voor signatures en leden.",
+    "open": "Open"
   },
   "roadmap": {
     "title": "Routekaart",
     "lead": "Beta is voor botbouwers. Een Dyno-achtig multi-tenant dashboard is een toekomstig product."
   },
   "feedback": {
-    "title": "Terugkoppeling",
+    "title": "Feedback",
     "lead": "Sterren en korte notities slaan stille frustratie.",
     "average": "Gemiddelde tot nu: {avg}/5.",
-    "none": "Nog geen terugkoppeling — wees de eerste."
+    "none": "Nog geen feedback — wees de eerste.",
+    "eyebrow": "Feedback",
+    "signedIn": "Ingelogd als",
+    "signOut": "Uitloggen",
+    "anonymousHint": "Optioneel inloggen met Discord, of anoniem blijven.",
+    "continueDiscord": "Doorgaan met Discord",
+    "stars": "Sterren",
+    "starsLabel": "Sterrenwaardering",
+    "improve": "Wat kan er beter?",
+    "placeholder": "Wrijving in het eerste uur, fouten, gaten in de docs…",
+    "postAnonymous": "Anoniem plaatsen",
+    "sending": "Versturen…",
+    "send": "Feedback versturen",
+    "thanks": "Bedankt — opgeslagen.",
+    "saveError": "Feedback opslaan lukte niet.",
+    "anonymous": "Anoniem",
+    "user": "Gebruiker"
   },
   "admin": {
     "title": "Beheer",
-    "lead": "Weergaven, downloads, terugkoppeling en toekomstige SaaS.",
+    "lead": "Weergaven, downloads, feedback en toekomstige SaaS.",
     "forbidden": "Alleen beheerders. Log in met een toegestaan Discord-account.",
     "pageViews": "Paginaweergaven",
     "downloads": "Download-pings",
-    "feedback": "Terugkoppeling",
+    "feedback": "Feedback",
     "saas": "SaaS-verkopen",
     "saasSoon": "Tijdelijke plek tot het product live is.",
     "topPaths": "Top-paden",
-    "recentFeedback": "Recente terugkoppeling"
+    "recentFeedback": "Recente feedback"
   },
   "command": {
     "placeholder": "Zoek in docs en API…",
@@ -167,15 +218,15 @@
   },
   "footer": {
     "tag": "Draeven beta · MIT · Node ≥ 20",
-    "blurb": "Een Discord-botframework vanaf nul — getypte commands, events en een optionele owner-desk.",
-    "poweredBy": "Powered by @draeven/core",
+    "blurb": "Een Discord-botframework vanaf nul — getypte commands, events en een optionele Draeven Desk.",
+    "poweredBy": "Gebouwd met @draeven/core",
     "product": "Product",
     "community": "Community",
     "legal": "Juridisch",
     "docs": "Documentatie",
     "api": "API",
     "roadmap": "Routekaart",
-    "feedback": "Terugkoppeling",
+    "feedback": "Feedback",
     "discord": "Discord",
     "discordSoon": "",
     "discordHelp": "Vraag in #help als je vastzit",

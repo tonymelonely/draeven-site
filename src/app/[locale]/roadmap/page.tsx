@@ -14,8 +14,8 @@ export default async function RoadmapPage({
     ? [
         {
           when: "Nu · beta",
-          title: "Framework + owner-desk",
-          body: "Packages, docs, CI, create-draeven, optionele bridge voor operators.",
+          title: "Framework + Draeven Desk",
+          body: "Packages, docs, CI, create-draeven, en Draeven Desk via @draeven/bridge.",
         },
         {
           when: "Dichtbij",
@@ -31,8 +31,8 @@ export default async function RoadmapPage({
     : [
         {
           when: "Now · beta",
-          title: "Framework + owner desk",
-          body: "Packages, docs, CI, create-draeven, optional bridge for operators.",
+          title: "Framework + Draeven Desk",
+          body: "Packages, docs, CI, create-draeven, and Draeven Desk via @draeven/bridge.",
         },
         {
           when: "Near",
@@ -49,7 +49,7 @@ export default async function RoadmapPage({
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <header className="mb-8 max-w-2xl space-y-3">
-        <p className="text-xs tracking-[0.14em] text-[var(--color-accent)] uppercase">Roadmap</p>
+        <p className="text-xs tracking-[0.14em] text-[var(--color-accent)] uppercase">{t("title")}</p>
         <h1 className="font-display text-4xl tracking-tight">{t("title")}</h1>
         <p className="text-[var(--color-ink-soft)]">{t("lead")}</p>
       </header>

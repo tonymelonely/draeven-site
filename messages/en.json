@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Draeven",
-    "description": "A Discord framework built from scratch — commands, events, and an optional owner desk."
+    "description": "A Discord framework built from scratch — commands, events, and an optional Draeven Desk."
   },
   "nav": {
     "home": "Home",
@@ -47,20 +47,50 @@
   "home": {
     "eyebrow": "Beta framework",
     "headline": "Discord bots with one typed ctx.",
-    "lead": "Declarative slash commands, gateway events, and an optional owner desk. No discord.js client. Guild SaaS is separate — build it yourself, or buy it later.",
+    "lead": "Declarative slash commands, gateway events, and an optional Draeven Desk. No discord.js client. Guild SaaS is separate — build it yourself, or buy it later.",
     "ctaDocs": "Read the docs",
     "ctaQuick": "Quickstart",
     "stackTitle": "Clear line through the stack",
-    "stackBody": "Core writes bots. Bridge is an optional ops desk for your process. A multi-tenant guild dashboard is not in this box.",
+    "stackBody": "Core writes bots. Draeven Desk is the optional operations UI delivered by @draeven/bridge. A multi-tenant guild dashboard is not in this box.",
     "featuresTitle": "What ships in beta",
     "featureCommands": "Declarative commands",
     "featureCommandsBody": "Slash, groups, menus, autocomplete — one typed ctx per handler.",
     "featureEvents": "Events & intents",
     "featureEventsBody": "CamelCase gateway events with intentsFor().",
-    "featureBridge": "Owner bridge desk",
+    "featureBridge": "Draeven Desk",
     "featureBridgeBody": "Embedded, bridge, or desk — status and actions for the bot you run.",
     "featureDx": "Hot-reload & guard",
-    "featureDxBody": "Stay connected while commands change; optional error guard."
+    "featureDxBody": "Stay connected while commands change; optional error guard.",
+    "library": {
+      "scrollHint": "Scroll the shelves",
+      "clickHint": "Click a glowing book on the shelf",
+      "putBookBack": "Put book back",
+      "readGuide": "Read the guide",
+      "closingTitle": "Clear line through the stack",
+      "closingBody": "Core writes bots. Draeven Desk is the optional operations UI delivered by @draeven/bridge. A multi-tenant guild dashboard is not in this box.",
+      "chapters": {
+        "start": {
+          "spine": "Start",
+          "title": "Boot the bot",
+          "body": "One Start() call wires token, guild, commands folder, and optional watch. Hot-reload keeps the gateway up while you edit."
+        },
+        "commands": {
+          "spine": "Commands",
+          "title": "Declarative commands",
+          "body": "Slash, groups, menus, autocomplete — one typed ctx per handler. Options are builders, not raw Discord JSON."
+        },
+        "events": {
+          "spine": "Events",
+          "title": "Events & intents",
+          "body": "CamelCase gateway handlers with intentsFor(). Draeven picks the intent bits so member and message events just work."
+        },
+        "bridge": {
+          "spine": "Bridge",
+          "title": "Draeven Desk",
+          "body": "Embedded, bridge, or desk — status and actions for the bot you run. Guild SaaS stays a separate product."
+        }
+      }
+    }
   },
   "docs": {
     "title": "Documentation",
@@ -114,7 +144,7 @@
     "empty": "Run pnpm api:docs to generate API JSON.",
     "members": "Members",
     "back": "All packages",
-    "toc": "Table of contents",
+    "toc": "On this page",
     "typeParams": "Type parameters",
     "signatures": "Signatures",
     "source": "Source",
@@ -124,7 +154,12 @@
     "implements": "implements",
     "noMembers": "No nested members.",
     "symbolsCount": "{count} top-level symbols · v{version}",
-    "guides": "Guides"
+    "guides": "Guides",
+    "filter": "Filter symbols…",
+    "filterEmpty": "No symbols match that filter.",
+    "jumpSections": "Jump to section",
+    "browseLead": "Scan by kind, filter by name, then open a symbol for signatures and members.",
+    "open": "Open"
   },
   "roadmap": {
     "title": "Roadmap",
@@ -134,7 +169,23 @@
     "title": "Feedback",
     "lead": "Stars and short notes beat silent frustration.",
     "average": "Average so far: {avg}/5.",
-    "none": "No feedback yet — be the first."
+    "none": "No feedback yet — be the first.",
+    "eyebrow": "Feedback",
+    "signedIn": "Signed in as",
+    "signOut": "Sign out",
+    "anonymousHint": "Optional Discord login, or stay anonymous.",
+    "continueDiscord": "Continue with Discord",
+    "stars": "Stars",
+    "starsLabel": "Star rating",
+    "improve": "What should improve?",
+    "placeholder": "First-hour friction, errors, docs gaps…",
+    "postAnonymous": "Post anonymously",
+    "sending": "Sending…",
+    "send": "Send feedback",
+    "thanks": "Thanks — saved.",
+    "saveError": "Could not save feedback.",
+    "anonymous": "Anonymous",
+    "user": "User"
   },
   "admin": {
     "title": "Admin",
@@ -167,7 +218,7 @@
   },
   "footer": {
     "tag": "Draeven beta · MIT · Node ≥ 20",
-    "blurb": "A Discord bot framework built from scratch — typed commands, events, and an optional owner desk.",
+    "blurb": "A Discord bot framework built from scratch — typed commands, events, and an optional Draeven Desk.",
     "poweredBy": "Powered by @draeven/core",
     "product": "Product",
     "community": "Community",

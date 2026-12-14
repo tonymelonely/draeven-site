@@ -11,34 +11,43 @@ export const gaps = [
       body: `
 \`create-draeven\` scaffolds a bot: config, TypeScript, commands, an events folder, and the scripts that compile and start it. You need **Node.js 20+**. The package bins are \`create-draeven\` and \`draeven\`. Both run the same CLI.
 
-The only command is \`init\`. A folder name is optional. Flags are \`--commands\`, \`--events\`, and \`--with-dashboard\`.
+The command is \`init\`. A folder name is optional, and you can omit the word \`init\`. Flags are \`--commands\`, \`--events\`, and \`--with-dashboard\`.
 
-<Note>Aligned with @draeven/core **0.1.9**. Field names on this page match that release.</Note>
+<Note>create-draeven **0.1.10** writes \`@draeven/core\` **^0.1.9**. \`--with-dashboard\` adds \`@draeven/bridge\` **^0.1.0**. \`@draeven/discord\` **0.1.5** is a dependency of core, not a second copy of the same version.</Note>
 
 ## Invoke it
 
-\`npm create draeven@latest\` with no extra arguments runs \`init\` in the current directory.
+Canonical form:
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 pnpm install
 pnpm start
 \`\`\`
 
-\`npm create\` forwards arguments to the bin. The first of those arguments has to be \`init\`. Put \`--\` before \`init\` when you also pass flags, so npm does not swallow them.
+\`npm create draeven@latest\` with no extra arguments scaffolds the current directory. The explicit form is the same scaffold:
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --commands ./src/slash --events ./src/events --with-dashboard
+npm create draeven@latest -- init my-bot
+npx create-draeven init my-bot
+draeven init my-bot
 \`\`\`
 
-The same line after the package is installed:
+npm eats flags that sit before \`--\`. Put \`--\` before flags:
+
+\`\`\`bash
+npm create draeven@latest my-bot -- --commands ./src/slash --events ./src/events --with-dashboard
+\`\`\`
+
+Direct bin, no extra \`--\`:
 
 \`\`\`bash
 draeven init my-bot --commands ./src/slash --events ./src/events --with-dashboard
+draeven my-bot --with-dashboard
 \`\`\`
 
-Anything other than \`init\` prints the usage line and exits. \`draeven init\` with no folder writes into the current directory.
+An unknown flag, a missing flag value, two folder names, or a reserved word such as \`build\` prints usage and exits 1. \`--help\` prints usage and exits 0. \`draeven init\` with no folder writes into the current directory. A second run does not overwrite files that are already there.
 
 ## Files it writes
 
@@ -98,7 +107,8 @@ Init fills gaps. It will not add \`@draeven/bridge\` to a \`package.json\` that 
 
 ## Pitfalls
 
-- \`npm create draeven@latest my-bot\` is not \`init\`. The CLI exits with the usage line. Pass \`init\` first.
+- \`npm create draeven@latest my-bot --with-dashboard\` drops the flag, because npm consumes it. Use \`my-bot -- --with-dashboard\`.
+- Reserved words (\`build\`, \`start\`, \`dev\`, \`desk\`, …) are not folder names. \`draeven init build\` still creates a folder named \`build\`.
 - A commands path outside \`src/\` and \`dist/\` still configures \`./dist/commands\`. Pass \`./src/...\` when the source folder is custom. \`--events\` uses the same fallback.
 - The scaffold is ESM. Node 20 is the engines floor. Do not compile it to CommonJS.
 `,
@@ -109,34 +119,43 @@ Init fills gaps. It will not add \`@draeven/bridge\` to a \`package.json\` that 
       body: `
 \`create-draeven\` zet een bot neer: config, TypeScript, commando's, een events-map en de scripts die compileren en starten. Je hebt **Node.js 20+** nodig. De bins zijn \`create-draeven\` en \`draeven\`. Beide draaien dezelfde CLI.
 
-Het enige commando is \`init\`. Een mapnaam is optioneel. De vlaggen zijn \`--commands\`, \`--events\` en \`--with-dashboard\`.
+Het commando is \`init\`. Een mapnaam is optioneel, en je mag het woord \`init\` weglaten. De vlaggen zijn \`--commands\`, \`--events\` en \`--with-dashboard\`.
 
-<Note>Afgestemd op @draeven/core **0.1.9**. Veldnamen op deze pagina horen bij die release.</Note>
+<Note>create-draeven **0.1.10** schrijft \`@draeven/core\` **^0.1.9**. \`--with-dashboard\` voegt \`@draeven/bridge\` **^0.1.0** toe. \`@draeven/discord\` **0.1.5** komt mee via core. Dat is niet één versie voor de hele stack.</Note>
 
 ## Aanroepen
 
-\`npm create draeven@latest\` zonder extra argumenten draait \`init\` in de huidige map.
+Canonieke vorm:
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 pnpm install
 pnpm start
 \`\`\`
 
-\`npm create\` geeft argumenten door aan de bin. Het eerste argument moet \`init\` zijn. Zet \`--\` vóór \`init\` als je ook vlaggen meegeeft, anders eet npm ze op.
+\`npm create draeven@latest\` zonder extra argumenten vult de huidige map. De expliciete vorm doet hetzelfde:
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --commands ./src/slash --events ./src/events --with-dashboard
+npm create draeven@latest -- init my-bot
+npx create-draeven init my-bot
+draeven init my-bot
 \`\`\`
 
-Dezelfde regel als het pakket geïnstalleerd is:
+npm eet vlaggen die vóór \`--\` staan. Zet \`--\` vóór de vlaggen:
+
+\`\`\`bash
+npm create draeven@latest my-bot -- --commands ./src/slash --events ./src/events --with-dashboard
+\`\`\`
+
+Directe bin, zonder extra \`--\`:
 
 \`\`\`bash
 draeven init my-bot --commands ./src/slash --events ./src/events --with-dashboard
+draeven my-bot --with-dashboard
 \`\`\`
 
-Alles behalve \`init\` print de usage-regel en stopt. \`draeven init\` zonder map schrijft in de huidige map.
+Een onbekende vlag, een vlag zonder waarde, twee mapnamen, of een gereserveerd woord zoals \`build\` print usage en stopt met code 1. \`--help\` print usage en stopt met code 0. \`draeven init\` zonder map schrijft in de huidige map. Een tweede run overschrijft bestaande bestanden niet.
 
 ## Bestanden
 
@@ -196,7 +215,8 @@ Init vult gaten. Het voegt \`@draeven/bridge\` niet toe aan een \`package.json\`
 
 ## Valkuilen
 
-- \`npm create draeven@latest my-bot\` is geen \`init\`. De CLI stopt met de usage-regel. Geef eerst \`init\` mee.
+- \`npm create draeven@latest my-bot --with-dashboard\` laat de vlag vallen, omdat npm hem opeet. Gebruik \`my-bot -- --with-dashboard\`.
+- Gereserveerde woorden (\`build\`, \`start\`, \`dev\`, \`desk\`, …) zijn geen mapnaam. \`draeven init build\` maakt wel een map \`build\`.
 - Een commandopad buiten \`src/\` en \`dist/\` configureert toch \`./dist/commands\`. Geef \`./src/...\` mee als de bronmap afwijkt. \`--events\` gebruikt dezelfde terugval.
 - De scaffold is ESM. Node 20 is de ondergrens in \`engines\`. Compileer hem niet naar CommonJS.
 `,

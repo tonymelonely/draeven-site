@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { ApiSidebarNav } from "@/components/docs/ApiSidebarNav";
 import { ApiSymbolView } from "@/components/docs/ApiSymbolView";
-import { getPackage, getSymbol, kindLabel, symbolPath } from "@/lib/api-docs";
+import { getPackage, getSymbol, kindLabel } from "@/lib/api-docs";
 
 export default async function ReferenceSymbolPage({
   params,
@@ -37,43 +38,35 @@ export default async function ReferenceSymbolPage({
   }
 
   return (
-    <div className="mx-auto grid w-full gap-8 px-4 py-10 lg:grid-cols-[18rem_minmax(0,1fr)] sm:px-6 lg:px-8">
-      <aside>
-        <Link href="/reference" className="mb-4 inline-block text-sm text-[var(--color-accent-bright)]">
+    <div className="mx-auto grid w-full gap-6 px-4 py-10 lg:grid-cols-[16.5rem_minmax(0,1fr)] sm:px-6 lg:gap-8 lg:px-8">
+      <aside className="api-rail lg:sticky lg:top-24 lg:self-start lg:p-4">
+        <Link
+          href="/reference"
+          className="mb-3 inline-block px-1 text-sm text-[var(--color-accent-bright)] no-underline hover:underline"
+        >
           ← {t("back")}
         </Link>
-        <h2 className="font-display mb-1 text-lg">{pkg.name}</h2>
+        <h2 className="font-display mb-0.5 px-1 text-lg">{pkg.name}</h2>
         {pkg.version ? (
-          <p className="mb-3 text-xs text-[var(--color-ink-soft)]">v{pkg.version}</p>
-        ) : null}
-        <nav className="max-h-[75vh] space-y-4 overflow-auto pr-2">
-          {[...grouped.entries()].map(([kind, items]) => (
-            <div key={kind}>
-              <p className="mb-1 px-2 text-[0.65rem] tracking-[0.14em] text-[var(--color-accent)] uppercase">
-                {kind}
-              </p>
-              <div className="space-y-0.5">
-                {items.map((child) => {
-                  const href = symbolPath(pkg.id, [child.name]);
-                  const active = slug[0] === child.name;
-                  return (
-                    <Link
-                      key={child.id}
-                      href={href}
-                      className={`block rounded-xl px-3 py-1.5 text-sm no-underline ${
-                        active
-                          ? "bg-[var(--color-accent-soft)] font-semibold text-[var(--color-accent-bright)]"
-                          : "text-[var(--color-ink-soft)] hover:bg-[var(--color-accent-soft)]"
-                      }`}
-                    >
-                      {child.name}
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </nav>
+          <p className="mb-3 px-1 text-xs text-[var(--color-ink-soft)]">v{pkg.version}</p>
+        ) : (
+          <div className="mb-3" />
+        )}
+        <ApiSidebarNav
+          pkgId={pkg.id}
+          activeSlug={slug[0] ? decodeURIComponent(slug[0]) : undefined}
+          groups={[...grouped.entries()].map(([kind, items]) => [
+            kind,
+            items.map((item) => ({
+              id: item.id,
+              name: item.name,
+              kind: item.kind,
+              kindString: item.kindString,
+            })),
+          ])}
+          filterLabel={t("filter")}
+          emptyLabel={t("filterEmpty")}
+        />
       </aside>
 
       <ApiSymbolView pkg={pkg} symbol={symbol} slug={slug} />

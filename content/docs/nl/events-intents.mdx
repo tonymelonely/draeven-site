@@ -30,7 +30,9 @@ Volledige namenkaart: [Vanuit discord.js](/docs/from-discordjs). Veldvormen per 
 
 <h2 id="intents">intentsFor en intentBits</h2>
 
-Elke Draeven-eventnaam hoort bij de bits in `eventIntents`. <Explain topic="intents-for">`intentsFor("memberJoin", "message")`</Explain> voegt die bits samen. Gebruik dat liever dan zelf bits optellen. Vink hieronder events aan en kopieer de snippet naar `Start`.
+`intentsFor(...events)` kiest gateway-intents op basis van Draeven-eventnamen. `intentBits(...intents)` zet intentnamen zoals `guilds` en `guildMessages` direct samen. Ze zijn niet inwisselbaar: `guilds` aan `intentsFor` geeft een fout, en `memberJoin` aan `intentBits` ook.
+
+<Explain topic="intents-for">`intentsFor("memberJoin", "message")`</Explain> voegt de bits in `eventIntents` samen. Gebruik dat als je eventnamen hebt. Vink hieronder events aan en kopieer de snippet naar `Start`.
 
 <IntentCalc />
 

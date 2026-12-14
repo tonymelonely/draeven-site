@@ -9,7 +9,7 @@ Deze pagina zet een scaffold-bot online en voegt één commando met een optie to
 ## Scaffold draaien
 
 ```bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 cp .env.example .env
 # DISCORD_TOKEN=...
@@ -17,6 +17,8 @@ cp .env.example .env
 pnpm install
 pnpm start
 ```
+
+Zet `DISCORD_GUILD_ID` zolang je commando's wijzigt, zodat ze naar één guild synchroniseren. Laat het weg voor een globale sync. Typ `stop` en druk op Enter om te stoppen, of gebruik Ctrl+C. `SIGTERM` is dezelfde shutdown voor een process manager. De expliciete scaffoldvorm is `npm create draeven@latest -- init my-bot`.
 
 Voer in Discord **/ping** uit. Het voorbeeldantwoord is `pong`.
 

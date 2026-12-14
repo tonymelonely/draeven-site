@@ -57,7 +57,7 @@ Restart=on-failure
 User=draeven
 ```
 
-Keep `EnvironmentFile` readable only by that service user.
+Keep `EnvironmentFile` readable only by that service user. systemd sends `SIGTERM` on stop. Draeven uses that for the same shutdown as `stop` and Ctrl+C. The service has no TTY, so nobody types `stop` there. Do not set `console: true` on a pipe.
 
 ## Network
 

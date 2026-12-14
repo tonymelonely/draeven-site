@@ -1,7 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CodeBlock } from "@/components/docs/CodeBlock";
+import { ApiHashLink } from "@/components/docs/ApiHashLink";
+import { ApiHashScroll } from "@/components/docs/ApiHashScroll";
 import { ApiMemberCard } from "@/components/docs/ApiMemberCard";
+import { ApiPackageIndex } from "@/components/docs/ApiPackageIndex";
 import {
   formatHeritage,
   formatSignature,
@@ -21,6 +24,10 @@ type Props = {
   symbol: ApiSymbol | null;
   slug: string[];
 };
+
+function sectionAnchor(title: string): string {
+  return `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
 
 export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
   const t = await getTranslations("api");
@@ -47,9 +54,48 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
           }${symbol.type ? ` = ${formatType(symbol.type)}` : ""}`
     : null;
 
+  if (!symbol) {
+    return (
+      <article className="panel space-y-8 p-6 sm:p-8">
+        <header className="space-y-3 border-b border-[var(--color-line)] pb-6">
+          <p className="text-xs tracking-[0.14em] text-[var(--color-accent)] uppercase">
+            {kindLabel(null)}
+          </p>
+          <h1 className="font-display text-4xl tracking-tight text-[var(--color-accent-bright)] sm:text-5xl">
+            {pkg.name}
+          </h1>
+          <p className="text-sm text-[var(--color-ink-soft)]">
+            {t("symbolsCount", {
+              count: pkg.children.length,
+              version: pkg.version || "local",
+            })}
+          </p>
+          <p className="max-w-2xl text-base text-[var(--color-ink-soft)]">{t("browseLead")}</p>
+        </header>
+
+        <ApiPackageIndex
+          pkgId={pkg.id}
+          sections={sections.map((section) => ({
+            title: section.title,
+            members: section.members.map((member) => ({
+              id: member.id,
+              name: member.name,
+              kind: member.kind,
+              kindString: member.kindString,
+            })),
+          }))}
+          filterLabel={t("filter")}
+          emptyLabel={t("filterEmpty")}
+          jumpLabel={t("jumpSections")}
+        />
+      </article>
+    );
+  }
+
   return (
     <article className="panel space-y-8 p-6 sm:p-8">
-      <header className="space-y-3 border-b border-[var(--color-line)] pb-6">
+      <ApiHashScroll />
+      <header className="space-y-4 border-b border-[var(--color-line)] pb-6">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-xs tracking-[0.14em] text-[var(--color-accent)] uppercase">
             {kindLabel(symbol)}
@@ -66,11 +112,30 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
           ) : null}
         </div>
 
-        <h1 className="font-display text-4xl tracking-tight text-[#7dd3c7] sm:text-5xl">
-          {symbol ? `${kindLabel(symbol).toLowerCase()} ${symbol.name}` : pkg.name}
+        <h1 className="font-display text-4xl tracking-tight text-[var(--color-accent-bright)] sm:text-5xl">
+          {symbol.name}
         </h1>
 
-        {symbol?.extendedTypes?.length ? (
+        <p className="text-xs text-[var(--color-ink-soft)]">
+          <Link href={symbolPath(pkg.id)} className="text-[var(--color-accent-bright)]">
+            {pkg.name}
+          </Link>
+          {slug.map((part, index) => (
+            <span key={`${part}-${index}`}>
+              {" / "}
+              <Link
+                href={symbolPath(pkg.id, slug.slice(0, index + 1))}
+                className="text-[var(--color-accent-bright)]"
+              >
+                {decodeURIComponent(part)}
+              </Link>
+            </span>
+          ))}
+        </p>
+
+        {summary ? <p className="max-w-3xl text-base text-[var(--color-ink-soft)]">{summary}</p> : null}
+
+        {symbol.extendedTypes?.length ? (
           <p className="font-mono text-sm text-[var(--color-ink-soft)]">
             {t("extends")}{" "}
             <span className="text-[var(--color-accent-bright)]">
@@ -79,7 +144,7 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
           </p>
         ) : null}
 
-        {symbol?.implementedTypes?.length ? (
+        {symbol.implementedTypes?.length ? (
           <p className="font-mono text-sm text-[var(--color-ink-soft)]">
             {t("implements")}{" "}
             <span className="text-[var(--color-accent-bright)]">
@@ -92,10 +157,8 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
           <CodeBlock code={exportLine} language="typescript" filename="declaration.ts" />
         ) : null}
 
-        {summary ? <p className="text-base text-[var(--color-ink-soft)]">{summary}</p> : null}
-
         {guideLinks.length ? (
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-[0.65rem] tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
               {t("guides")}
             </span>
@@ -110,68 +173,37 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
             ))}
           </div>
         ) : null}
-
-        {slug.length > 0 ? (
-          <p className="text-xs text-[var(--color-ink-soft)]">
-            <Link href={symbolPath(pkg.id)} className="text-[var(--color-accent-bright)]">
-              {pkg.name}
-            </Link>
-            {slug.map((part, index) => (
-              <span key={`${part}-${index}`}>
-                {" / "}
-                <Link
-                  href={symbolPath(pkg.id, slug.slice(0, index + 1))}
-                  className="text-[var(--color-accent-bright)]"
-                >
-                  {decodeURIComponent(part)}
-                </Link>
-              </span>
-            ))}
-          </p>
-        ) : (
-          <p className="text-sm text-[var(--color-ink-soft)]">
-            {t("symbolsCount", {
-              count: pkg.children.length,
-              version: pkg.version || "local",
-            })}
-          </p>
-        )}
       </header>
 
       {sections.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="font-display text-xl">{t("toc")}</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+        <section className="space-y-2">
+          <p className="text-[0.65rem] tracking-[0.14em] text-[var(--color-ink-soft)] uppercase">
+            {t("toc")}
+          </p>
+          <div className="flex flex-wrap gap-2">
             {sections.map((section) => (
-              <div key={section.title} className="rounded-2xl border border-[var(--color-line)] p-4">
-                <h3 className="mb-2 text-xs tracking-[0.12em] text-[var(--color-accent)] uppercase">
-                  {section.title}
-                </h3>
-                <ul className="space-y-1">
-                  {section.members.map((member) => (
-                    <li key={member.id}>
-                      <a
-                        href={`#${member.name}`}
-                        className="font-mono text-sm text-[var(--color-accent-bright)] no-underline hover:underline"
-                      >
-                        {member.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ApiHashLink
+                key={section.title}
+                id={sectionAnchor(section.title)}
+                className="docs-path-step inline-flex px-2.5 py-1 text-sm no-underline"
+              >
+                {section.title}
+                <span className="ml-1.5 text-[var(--color-ink-soft)] tabular-nums">
+                  {section.members.length}
+                </span>
+              </ApiHashLink>
             ))}
           </div>
         </section>
       ) : null}
 
-      {symbol?.typeParameters?.length ? (
+      {symbol.typeParameters?.length ? (
         <section className="space-y-3">
           <h2 className="font-display text-xl">{t("typeParams")}</h2>
           <ul className="divide-y divide-[var(--color-line)] overflow-hidden rounded-2xl border border-[var(--color-line)]">
             {symbol.typeParameters.map((param) => (
               <li key={param.name} className="px-4 py-3 font-mono text-sm">
-                <span className="text-[#7dd3c7]">{param.name}</span>
+                <span className="text-[var(--color-accent-bright)]">{param.name}</span>
                 {param.type ? (
                   <span className="text-[var(--color-ink-soft)]">
                     {" "}
@@ -190,7 +222,7 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
         </section>
       ) : null}
 
-      {symbol?.signatures?.length ? (
+      {symbol.signatures?.length ? (
         <section className="space-y-3">
           <h2 className="font-display text-xl">{t("signatures")}</h2>
           {symbol.signatures.map((sig, index) => (
@@ -210,7 +242,7 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
                   {sig.parameters.map((param) => (
                     <li key={param.name} className="px-4 py-3">
                       <div className="font-mono text-sm">
-                        <span className="text-[#7dd3c7]">{param.name}</span>
+                        <span className="text-[var(--color-accent-bright)]">{param.name}</span>
                         {param.flags?.isOptional ? "?" : ""}
                         <span className="text-[var(--color-ink-soft)]">
                           : {formatType(param.type)}
@@ -232,7 +264,11 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
 
       {sections.length > 0 ? (
         sections.map((section) => (
-          <section key={section.title} className="space-y-3">
+          <section
+            key={section.title}
+            id={sectionAnchor(section.title)}
+            className="scroll-mt-28 space-y-3"
+          >
             <h2 className="font-display text-xl">{section.title}</h2>
             <ul className="divide-y divide-[var(--color-line)] overflow-hidden rounded-2xl border border-[var(--color-line)]">
               {section.members.map((member) => (
@@ -241,16 +277,14 @@ export async function ApiSymbolView({ pkg, symbol, slug }: Props) {
                   pkgId={pkg.id}
                   parentSlug={slug.map(decodeURIComponent)}
                   member={member}
-                  nested={Boolean(symbol)}
+                  nested
                 />
               ))}
             </ul>
           </section>
         ))
       ) : (
-        <p className="text-sm text-[var(--color-ink-soft)]">
-          {symbol ? t("noMembers") : t("members")}
-        </p>
+        <p className="text-sm text-[var(--color-ink-soft)]">{t("noMembers")}</p>
       )}
     </article>
   );

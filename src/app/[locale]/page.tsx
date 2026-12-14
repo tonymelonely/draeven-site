@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { HeroCanvas } from "@/components/HeroCanvas";
 import { CodeBlock } from "@/components/docs/CodeBlock";
+import { LibraryExperience } from "@/components/home/LibraryExperience";
+import { highlightLibraryChapters } from "@/components/home/libraryHighlight";
 
 const HERO_CODE = `import { command, user } from "@draeven/core";
 
@@ -31,13 +33,23 @@ export default async function HomePage({
     { title: t("featureDx"), body: t("featureDxBody") },
   ];
 
+  const copy = {
+    eyebrow: t("eyebrow"),
+    headline: t("headline"),
+    lead: t("lead"),
+    ctaQuick: t("ctaQuick"),
+    ctaDocs: t("ctaDocs"),
+  };
+  const chapters = await highlightLibraryChapters();
+
   return (
     <>
-      <section className="relative min-h-[calc(100dvh-4.4rem)] overflow-hidden border-b border-[var(--color-line)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,color-mix(in_srgb,var(--color-accent)_22%,transparent),transparent_55%)]" />
-        <HeroCanvas />
-        <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-4.4rem)] w-full max-w-6xl flex-col justify-end px-4 pb-[8vh] pt-16 sm:px-6">
-          <div className="grid w-full items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,26rem)]">
+      {/* Mobile / tablet: keep the compact hero users already like */}
+      <div className="lg:hidden">
+        <section className="relative min-h-[calc(100dvh-4.4rem)] overflow-hidden border-b border-[var(--color-line)]">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,color-mix(in_srgb,var(--color-accent)_22%,transparent),transparent_55%)]" />
+          <HeroCanvas />
+          <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-4.4rem)] w-full max-w-6xl flex-col justify-end px-4 pb-[8vh] pt-16 sm:px-6">
             <div className="max-w-xl space-y-5">
               <p className="text-xs tracking-[0.16em] text-[var(--color-accent-bright)] uppercase">
                 {t("eyebrow")}
@@ -65,41 +77,45 @@ export default async function HomePage({
                   {t("ctaDocs")}
                 </Link>
               </div>
-            </div>
-
-            <div className="min-w-0 lg:pb-1">
-              <CodeBlock code={HERO_CODE} language="javascript" filename="greet.js" />
+              <div className="min-w-0 pt-2">
+                <CodeBlock code={HERO_CODE} language="javascript" filename="greet.js" />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <main className="mx-auto w-full max-w-6xl space-y-14 px-4 py-14 sm:px-6">
-        <section className="max-w-3xl space-y-3">
-          <h2 className="font-display text-2xl tracking-tight">{t("stackTitle")}</h2>
-          <p className="text-[var(--color-ink-soft)]">{t("stackBody")}</p>
         </section>
 
-        <section>
-          <h2 className="font-display mb-6 text-2xl tracking-tight">{t("featuresTitle")}</h2>
-          <ol className="panel divide-y divide-[var(--color-line)] overflow-hidden">
-            {features.map((feature, index) => (
-              <li
-                key={feature.title}
-                className="grid gap-2 px-5 py-5 sm:grid-cols-[4rem_1fr] sm:gap-6 sm:px-6"
-              >
-                <span className="font-display text-[var(--color-accent-bright)]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display text-lg tracking-tight">{feature.title}</h3>
-                  <p className="text-[var(--color-ink-soft)]">{feature.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </main>
+        <main className="mx-auto w-full max-w-6xl space-y-14 px-4 py-14 sm:px-6">
+          <section className="max-w-3xl space-y-3">
+            <h2 className="font-display text-2xl tracking-tight">{t("stackTitle")}</h2>
+            <p className="text-[var(--color-ink-soft)]">{t("stackBody")}</p>
+          </section>
+
+          <section>
+            <h2 className="font-display mb-6 text-2xl tracking-tight">{t("featuresTitle")}</h2>
+            <ol className="panel divide-y divide-[var(--color-line)] overflow-hidden">
+              {features.map((feature, index) => (
+                <li
+                  key={feature.title}
+                  className="grid gap-2 px-5 py-5 sm:grid-cols-[4rem_1fr] sm:gap-6 sm:px-6"
+                >
+                  <span className="font-display text-[var(--color-accent-bright)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg tracking-tight">{feature.title}</h3>
+                    <p className="text-[var(--color-ink-soft)]">{feature.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </main>
+      </div>
+
+      {/* Desktop: one-viewport library (page scroll locked via .home-library) */}
+      <div className="hidden min-h-0 flex-1 lg:flex lg:flex-col">
+        <LibraryExperience copy={copy} chapters={chapters} />
+      </div>
     </>
   );
 }

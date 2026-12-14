@@ -57,7 +57,7 @@ Restart=on-failure
 User=draeven
 ```
 
-Houd `EnvironmentFile` leesbaar voor alleen die servicegebruiker.
+Houd `EnvironmentFile` leesbaar voor alleen die servicegebruiker. systemd stuurt `SIGTERM` bij stop. Draeven gebruikt dat voor dezelfde shutdown als `stop` en Ctrl+C. De service heeft geen TTY, dus niemand typt daar `stop`. Zet `console: true` niet op een pipe.
 
 ## Netwerk
 

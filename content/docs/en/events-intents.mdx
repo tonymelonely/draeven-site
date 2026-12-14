@@ -30,7 +30,9 @@ Full name map: [From discord.js](/docs/from-discordjs). Field shapes for every e
 
 <h2 id="intents">intentsFor and intentBits</h2>
 
-Each Draeven event name maps to the bits in `eventIntents`. <Explain topic="intents-for">`intentsFor("memberJoin", "message")`</Explain> unions those bits. Prefer that over a hand-written mask. Tick events below and copy the snippet into `Start`.
+`intentsFor(...events)` chooses gateway intents from Draeven event names. `intentBits(...intents)` ORs intent names such as `guilds` and `guildMessages`. They are not interchangeable: passing `guilds` to `intentsFor` throws, and passing `memberJoin` to `intentBits` throws.
+
+<Explain topic="intents-for">`intentsFor("memberJoin", "message")`</Explain> unions the bits in `eventIntents`. Prefer that when you have event names. Tick events below and copy the snippet into `Start`.
 
 <IntentCalc />
 

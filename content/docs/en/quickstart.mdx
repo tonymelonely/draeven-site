@@ -9,7 +9,7 @@ This page gets a scaffolded bot online and adds one command with an option. Do t
 ## Run the scaffold
 
 ```bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 cp .env.example .env
 # DISCORD_TOKEN=...
@@ -17,6 +17,8 @@ cp .env.example .env
 pnpm install
 pnpm start
 ```
+
+Set `DISCORD_GUILD_ID` while you edit so slash commands sync to one guild. Omit it for a global sync. Type `stop` and press Enter to shut down, or press Ctrl+C. `SIGTERM` is the same shutdown for a process manager. The explicit scaffold form is `npm create draeven@latest -- init my-bot`.
 
 In Discord, run **/ping**. The sample command replies `pong`.
 

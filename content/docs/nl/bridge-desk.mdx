@@ -4,7 +4,7 @@ description: Beheerders-UI — embedded (bot+UI), bridge (alleen API), of desk (
 order: 75
 ---
 
-`@draeven/bridge` is een optionele HTTP-UI voor degene die **deze** bot draait. Hij toont status en owner-acties tegen jouw proces. Het is geen gehost moderatiepaneel voor elke guild die de bot uitnodigt. Guild-mods blijven slash-commando's gebruiken, zoals `/ban`.
+Draeven Desk is de optionele beheer- en operationsinterface die via `@draeven/bridge` (**0.1.0**) wordt geleverd. Hij toont status en owner-acties voor **deze** bot. Het is geen gehost moderatiepaneel voor elke guild die de bot uitnodigt. Guild-mods blijven slash-commando's gebruiken, zoals `/ban`. `--with-dashboard` en `DASHBOARD` zijn de technische namen voor Draeven Desk.
 
 Installeer hem met de scaffold-vlag `--with-dashboard`, of met `pnpm add @draeven/bridge`. Node 20+ is verplicht. `root` in de aanroepen hieronder is je projectmap. Auditregels en desk-instellingen komen onder die map te staan.
 
@@ -50,7 +50,7 @@ De embedded- en desk-UI delen deze loginpoort. Bridge-modus heeft geen pagina; d
 5. Om ze te splitsen zet je de bot op `DASHBOARD=bridge` en draai je `pnpm desk` in een tweede proces met `BRIDGE_URL` en `BRIDGE_SECRET`. De bot-ingang starten met `DASHBOARD=desk` geeft een foutmelding. Die waarde hoort op het desk-proces.
 
 ```bash
-npm create draeven@latest -- init my-bot --with-dashboard
+npm create draeven@latest my-bot -- --with-dashboard
 ```
 
 De scaffold voegt `pnpm desk` toe (`node dist/desk-main.js`). De bot-ingang starten met `DASHBOARD=desk` faalt en zegt dat je `pnpm desk` moet draaien.

@@ -36,12 +36,12 @@ Draeven talks to Discord through \`@draeven/discord\` (gateway and REST). You no
 
 | Package | Role |
 |---------|------|
-| \`@draeven/core\` | \`Start\`, \`command\`, collectors, \`embed\`, \`layout\`, \`poll\`, \`guard\` |
-| \`@draeven/discord\` | Gateway session. Core depends on it. |
-| \`@draeven/bridge\` | Optional owner desk for *your* process |
-| \`create-draeven\` | \`npm create draeven@latest\` |
+| \`@draeven/core\` | Framework and bot API (\`Start\`, commands, events). Guides track **0.1.9** |
+| \`@draeven/discord\` | Gateway and REST. Package **0.1.5** |
+| \`@draeven/bridge\` | Draeven Desk: the optional operations UI for *your* process. Package **0.1.0** |
+| \`create-draeven\` | \`npm create draeven@latest\`. Package **0.1.10** |
 
-The open-source box is the framework plus an optional owner desk. A hosted guild dashboard is a separate product and is not included.
+Draeven Desk is the optional operations UI delivered by \`@draeven/bridge\`. The open-source box is the framework plus that Desk. A hosted guild dashboard is a separate product and is not included.
 
 ## How a command runs
 
@@ -94,12 +94,12 @@ Draeven communiceert met Discord via \`@draeven/discord\` (gateway en REST). Je 
 
 | Package | Rol |
 |---------|-----|
-| \`@draeven/core\` | \`Start\`, \`command\`, verzamelaars, \`embed\`, \`layout\`, \`poll\`, \`guard\` |
-| \`@draeven/discord\` | Gateway-sessie. Core hangt ervan af. |
-| \`@draeven/bridge\` | Optionele owner-desk voor *jouw* proces |
-| \`create-draeven\` | \`npm create draeven@latest\` |
+| \`@draeven/core\` | Framework en bot-API (\`Start\`, commando's, events). Deze gidsen volgen **0.1.9** |
+| \`@draeven/discord\` | Gateway en REST. Pakket **0.1.5** |
+| \`@draeven/bridge\` | Draeven Desk: de optionele beheerinterface voor *jouw* proces. Pakket **0.1.0** |
+| \`create-draeven\` | \`npm create draeven@latest\`. Pakket **0.1.10** |
 
-Het open-source pakket is het framework plus een optionele owner-desk. Een gehost guild-dashboard is een apart product en zit er niet bij.
+Draeven Desk is de optionele beheer- en operationsinterface die via \`@draeven/bridge\` wordt geleverd. Het open-source pakket is het framework plus die Desk. Een gehost guild-dashboard is een apart product en zit er niet bij.
 
 ## Hoe een commando loopt
 
@@ -138,7 +138,7 @@ Install Draeven when you are starting a bot or adding the framework to an existi
 \`create-draeven\` writes \`draeven.config.js\`, \`src/main.ts\`, a \`ping\` command, and the scripts below.
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 pnpm install
 pnpm build
@@ -152,10 +152,14 @@ pnpm start
 | \`pnpm watch\` | \`tsc -w\` only |
 | \`pnpm dev\` | one build, then \`tsc -w\` plus the bot |
 
-### Owner desk
+\`pnpm dev\` is the hot-reload loop. In an interactive terminal, type \`stop\` and press Enter to shut down. Ctrl+C and \`SIGTERM\` use the same path. A service manager does not write to stdin. Explicit alternative: \`npm create draeven@latest -- init my-bot\`.
+
+### Draeven Desk
+
+Draeven Desk is the optional operations UI from \`@draeven/bridge\`. The flag is \`--with-dashboard\`.
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --with-dashboard
+npm create draeven@latest my-bot -- --with-dashboard
 \`\`\`
 
 That adds \`@draeven/bridge\`, \`pnpm desk\`, and desk env vars. See [Bridge & desk](/docs/bridge-desk).
@@ -163,7 +167,7 @@ That adds \`@draeven/bridge\`, \`pnpm desk\`, and desk env vars. See [Bridge & d
 ### Commands folder
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --commands ./src/slash
+npm create draeven@latest my-bot -- --commands ./src/slash
 \`\`\`
 
 The config still points at the compiled \`dist/\` mirror of that path. Flags, the file list, and the \`init\` argument are on [create-draeven CLI](/docs/create-cli).
@@ -209,7 +213,7 @@ Installeer Draeven als je een bot start of het framework aan een bestaand Node-p
 \`create-draeven\` schrijft \`draeven.config.js\`, \`src/main.ts\`, een \`ping\`-commando en de scripts hieronder.
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 pnpm install
 pnpm build
@@ -223,18 +227,22 @@ pnpm start
 | \`pnpm watch\` | alleen \`tsc -w\` |
 | \`pnpm dev\` | één build, daarna \`tsc -w\` plus de bot |
 
-### Owner-desk
+\`pnpm dev\` is de hot-reload-lus. In een interactieve terminal typ je \`stop\` en druk je op Enter. Ctrl+C en \`SIGTERM\` doen dezelfde shutdown. Een process manager schrijft niet naar stdin. Expliciet alternatief: \`npm create draeven@latest -- init my-bot\`.
+
+### Draeven Desk
+
+Draeven Desk is de optionele beheer- en operationsinterface die via \`@draeven/bridge\` wordt geleverd. De vlag is \`--with-dashboard\`.
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --with-dashboard
+npm create draeven@latest my-bot -- --with-dashboard
 \`\`\`
 
-Dat voegt \`@draeven/bridge\`, \`pnpm desk\` en desk-variabelen toe. Zie [Bridge en desk](/docs/bridge-desk).
+Dat voegt \`@draeven/bridge\`, \`pnpm desk\` en Desk-variabelen toe. Zie [Bridge en desk](/docs/bridge-desk).
 
 ### Commando-map
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --commands ./src/slash
+npm create draeven@latest my-bot -- --commands ./src/slash
 \`\`\`
 
 De config wijst nog steeds naar de gecompileerde \`dist/\`-spiegel van dat pad. Vlaggen, de bestandslijst en het \`init\`-argument staan bij [create-draeven CLI](/docs/create-cli).
@@ -436,7 +444,7 @@ This page gets a scaffolded bot online and adds one command with an option. Do t
 ## Run the scaffold
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 cp .env.example .env
 # DISCORD_TOKEN=...
@@ -444,6 +452,8 @@ cp .env.example .env
 pnpm install
 pnpm start
 \`\`\`
+
+Set \`DISCORD_GUILD_ID\` while you edit so slash commands sync to one guild. Omit it for a global sync. Type \`stop\` and press Enter to shut down, or press Ctrl+C. \`SIGTERM\` is the same shutdown for a process manager. The explicit scaffold form is \`npm create draeven@latest -- init my-bot\`.
 
 In Discord, run **/ping**. The sample command replies \`pong\`.
 
@@ -523,7 +533,7 @@ Deze pagina zet een scaffold-bot online en voegt één commando met een optie to
 ## Scaffold draaien
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot
+npm create draeven@latest my-bot
 cd my-bot
 cp .env.example .env
 # DISCORD_TOKEN=...
@@ -531,6 +541,8 @@ cp .env.example .env
 pnpm install
 pnpm start
 \`\`\`
+
+Zet \`DISCORD_GUILD_ID\` zolang je commando's wijzigt, zodat ze naar één guild synchroniseren. Laat het weg voor een globale sync. Typ \`stop\` en druk op Enter om te stoppen, of gebruik Ctrl+C. \`SIGTERM\` is dezelfde shutdown voor een process manager. De expliciete scaffoldvorm is \`npm create draeven@latest -- init my-bot\`.
 
 Voer in Discord **/ping** uit. Het voorbeeldantwoord is \`pong\`.
 
@@ -863,6 +875,7 @@ const bot = await Start({
 | \`guard\` | The object \`guard({...})\` returns. Keeps the process alive and logs failures. |
 | <Explain topic="start-alone">\`alone\`</Explain> | Default \`"ask"\`. Also \`true\` or \`false\`. See [One process](/docs/alone). |
 | <Explain topic="start-autoDefer">\`autoDefer\`</Explain> | Default **2000 ms**. \`false\` turns it off. A number is clamped to **500–2500** ms. |
+| \`console\` | Default \`"tty"\`. Type \`stop\` and press Enter when stdin is a terminal. \`false\` leaves stdin to the host. \`SIGINT\` and \`SIGTERM\` still shut down. |
 
 Defaults when you omit them: \`intents\` \`0\`, \`watch\` \`false\`, \`alone\` \`"ask"\`, \`autoDefer\` \`2000\`.
 
@@ -900,6 +913,12 @@ await Start({
   intents: intentsFor("ready"),
 });
 \`\`\`
+
+## Shutdown
+
+On a terminal, type \`stop\` and press Enter. The line must be only that word (\`stop\`, \`STOP\`, and \` stop \` all work). A sentence that merely contains “stop” does nothing. Ctrl+C (\`SIGINT\`) and \`SIGTERM\` call the same shutdown: gateway close, watcher stop, lock file removed, and Draeven Desk / bridge sockets closed. A second request does not run cleanup twice. The log line is \`[Draeven] Stopping gracefully...\`. Exit code is 0.
+
+\`console: false\` skips the stdin reader. Use it when PM2, systemd, a test runner, or a pipe owns stdin. Those hosts should send \`SIGTERM\`. Hot-reload does not add a second reader.
 
 ## Auto-defer
 
@@ -969,6 +988,7 @@ const bot = await Start({
 | \`guard\` | Het object dat \`guard({...})\` teruggeeft. Houdt het proces in leven en logt fouten. |
 | <Explain topic="start-alone">\`alone\`</Explain> | Standaard \`"ask"\`. Ook \`true\` of \`false\`. Zie [Eén proces](/docs/alone). |
 | <Explain topic="start-autoDefer">\`autoDefer\`</Explain> | Standaard **2000 ms**. \`false\` zet het uit. Een getal wordt geklemd op **500–2500** ms. |
+| \`console\` | Standaard \`"tty"\`. Typ \`stop\` en druk op Enter als stdin een terminal is. \`false\` laat stdin aan de host. \`SIGINT\` en \`SIGTERM\` sluiten nog steeds af. |
 
 Standaard als je ze weglaat: \`intents\` \`0\`, \`watch\` \`false\`, \`alone\` \`"ask"\`, \`autoDefer\` \`2000\`.
 
@@ -1006,6 +1026,12 @@ await Start({
   intents: intentsFor("ready"),
 });
 \`\`\`
+
+## Afsluiten
+
+In een terminal typ je \`stop\` en druk je op Enter. De regel moet alleen dat woord zijn (\`stop\`, \`STOP\` en \` stop \` werken). Een zin waar alleen het woord in voorkomt doet niets. Ctrl+C (\`SIGINT\`) en \`SIGTERM\` gebruiken dezelfde shutdown: gateway dicht, watchers stop, lockbestand weg, en Draeven Desk / bridge-sockets dicht. Een tweede verzoek ruimt niet nog een keer op. De logregel is \`[Draeven] Stopping gracefully...\`. De exitcode is 0.
+
+\`console: false\` slaat de stdin-lezer over. Gebruik dat als PM2, systemd, een testrunner of een pipe stdin bezit. Die hosts sturen \`SIGTERM\`. Hot-reload voegt geen tweede lezer toe.
 
 ## Auto-defer
 
@@ -5476,7 +5502,9 @@ Full name map: [From discord.js](/docs/from-discordjs). Field shapes for every e
 
 <h2 id="intents">intentsFor and intentBits</h2>
 
-Each Draeven event name maps to the bits in \`eventIntents\`. <Explain topic="intents-for">\`intentsFor("memberJoin", "message")\`</Explain> unions those bits. Prefer that over a hand-written mask. Tick events below and copy the snippet into \`Start\`.
+\`intentsFor(...events)\` chooses gateway intents from Draeven event names. \`intentBits(...intents)\` ORs intent names such as \`guilds\` and \`guildMessages\`. They are not interchangeable: passing \`guilds\` to \`intentsFor\` throws, and passing \`memberJoin\` to \`intentBits\` throws.
+
+<Explain topic="intents-for">\`intentsFor("memberJoin", "message")\`</Explain> unions the bits in \`eventIntents\`. Prefer that when you have event names. Tick events below and copy the snippet into \`Start\`.
 
 <IntentCalc />
 
@@ -5619,7 +5647,9 @@ Volledige namenkaart: [Vanuit discord.js](/docs/from-discordjs). Veldvormen per 
 
 <h2 id="intents">intentsFor en intentBits</h2>
 
-Elke Draeven-eventnaam hoort bij de bits in \`eventIntents\`. <Explain topic="intents-for">\`intentsFor("memberJoin", "message")\`</Explain> voegt die bits samen. Gebruik dat liever dan zelf bits optellen. Vink hieronder events aan en kopieer de snippet naar \`Start\`.
+\`intentsFor(...events)\` kiest gateway-intents op basis van Draeven-eventnamen. \`intentBits(...intents)\` zet intentnamen zoals \`guilds\` en \`guildMessages\` direct samen. Ze zijn niet inwisselbaar: \`guilds\` aan \`intentsFor\` geeft een fout, en \`memberJoin\` aan \`intentBits\` ook.
+
+<Explain topic="intents-for">\`intentsFor("memberJoin", "message")\`</Explain> voegt de bits in \`eventIntents\` samen. Gebruik dat als je eventnamen hebt. Vink hieronder events aan en kopieer de snippet naar \`Start\`.
 
 <IntentCalc />
 
@@ -6703,7 +6733,7 @@ Zet \`alone: false\` alleen als een supervisor al garandeert dat er één proces
       title: "Bridge & desk",
       description: "Owner ops UI — embedded (bot+UI), bridge (API only), or desk (UI → BRIDGE_URL).",
       body: `
-\`@draeven/bridge\` is an optional HTTP UI for the person who runs **this** bot. It shows status and owner actions against your process. It is not a hosted moderation panel for every guild that invites the bot. Guild mods keep using slash commands such as \`/ban\`.
+Draeven Desk is the optional operations UI delivered by \`@draeven/bridge\` (**0.1.0**). It shows status and owner actions for **this** bot. It is not a hosted moderation panel for every guild that invites the bot. Guild mods keep using slash commands such as \`/ban\`. \`--with-dashboard\` and \`DASHBOARD\` are the technical names for Draeven Desk.
 
 Install it with the scaffold flag \`--with-dashboard\`, or \`pnpm add @draeven/bridge\`. Node 20+ is required. \`root\` in the calls below is your project directory. Audit lines and desk settings are written under that directory.
 
@@ -6749,7 +6779,7 @@ The embedded and desk UIs share this login gate. Bridge mode has no page; it onl
 5. To split them, set the bot to \`DASHBOARD=bridge\` and run \`pnpm desk\` in a second process with \`BRIDGE_URL\` and \`BRIDGE_SECRET\`. Starting the bot entry with \`DASHBOARD=desk\` throws. That value belongs on the desk process.
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --with-dashboard
+npm create draeven@latest my-bot -- --with-dashboard
 \`\`\`
 
 The scaffold adds \`pnpm desk\` (\`node dist/desk-main.js\`). Starting the bot entry with \`DASHBOARD=desk\` throws and tells you to run \`pnpm desk\`.
@@ -6875,7 +6905,7 @@ Members, channels, roles, kick, ban, and timeout need a selected guild. The desk
       title: "Bridge en desk",
       description: "Beheerders-UI — embedded (bot+UI), bridge (alleen API), of desk (UI → BRIDGE_URL).",
       body: `
-\`@draeven/bridge\` is een optionele HTTP-UI voor degene die **deze** bot draait. Hij toont status en owner-acties tegen jouw proces. Het is geen gehost moderatiepaneel voor elke guild die de bot uitnodigt. Guild-mods blijven slash-commando's gebruiken, zoals \`/ban\`.
+Draeven Desk is de optionele beheer- en operationsinterface die via \`@draeven/bridge\` (**0.1.0**) wordt geleverd. Hij toont status en owner-acties voor **deze** bot. Het is geen gehost moderatiepaneel voor elke guild die de bot uitnodigt. Guild-mods blijven slash-commando's gebruiken, zoals \`/ban\`. \`--with-dashboard\` en \`DASHBOARD\` zijn de technische namen voor Draeven Desk.
 
 Installeer hem met de scaffold-vlag \`--with-dashboard\`, of met \`pnpm add @draeven/bridge\`. Node 20+ is verplicht. \`root\` in de aanroepen hieronder is je projectmap. Auditregels en desk-instellingen komen onder die map te staan.
 
@@ -6921,7 +6951,7 @@ De embedded- en desk-UI delen deze loginpoort. Bridge-modus heeft geen pagina; d
 5. Om ze te splitsen zet je de bot op \`DASHBOARD=bridge\` en draai je \`pnpm desk\` in een tweede proces met \`BRIDGE_URL\` en \`BRIDGE_SECRET\`. De bot-ingang starten met \`DASHBOARD=desk\` geeft een foutmelding. Die waarde hoort op het desk-proces.
 
 \`\`\`bash
-npm create draeven@latest -- init my-bot --with-dashboard
+npm create draeven@latest my-bot -- --with-dashboard
 \`\`\`
 
 De scaffold voegt \`pnpm desk\` toe (\`node dist/desk-main.js\`). De bot-ingang starten met \`DASHBOARD=desk\` faalt en zegt dat je \`pnpm desk\` moet draaien.
@@ -7104,7 +7134,7 @@ Restart=on-failure
 User=draeven
 \`\`\`
 
-Keep \`EnvironmentFile\` readable only by that service user.
+Keep \`EnvironmentFile\` readable only by that service user. systemd sends \`SIGTERM\` on stop. Draeven uses that for the same shutdown as \`stop\` and Ctrl+C. The service has no TTY, so nobody types \`stop\` there. Do not set \`console: true\` on a pipe.
 
 ## Network
 
@@ -7178,7 +7208,7 @@ Restart=on-failure
 User=draeven
 \`\`\`
 
-Houd \`EnvironmentFile\` leesbaar voor alleen die servicegebruiker.
+Houd \`EnvironmentFile\` leesbaar voor alleen die servicegebruiker. systemd stuurt \`SIGTERM\` bij stop. Draeven gebruikt dat voor dezelfde shutdown als \`stop\` en Ctrl+C. De service heeft geen TTY, dus niemand typt daar \`stop\`. Zet \`console: true\` niet op een pipe.
 
 ## Netwerk
 
@@ -7238,7 +7268,7 @@ Draeven 0.1.9 is a beta. These bounds are deliberate. Hitting one of them is not
 
 ## Product
 
-The owner desk controls the deployment you run. It does not host a multi-tenant dashboard for other communities ([Bridge & desk](/docs/bridge-desk)).
+Draeven Desk controls the deployment you run. It does not host a multi-tenant dashboard for other communities ([Bridge & desk](/docs/bridge-desk)).
 
 <Note>
 When a call throws, the message starts with \`[Draeven]\` and names the rule (poll hours, option name, missing token). Read that sentence before adding a wrapper.
@@ -7292,7 +7322,7 @@ Draeven 0.1.9 is een beta. Deze grenzen zijn bewust. Tegen deze limieten aanlope
 
 ## Product
 
-De owner-desk bestuurt de deployment die jij draait. Hij host geen multi-tenant dashboard voor andere communities ([Bridge en desk](/docs/bridge-desk)).
+Draeven Desk bestuurt de deployment die jij draait. Hij host geen multi-tenant dashboard voor andere communities ([Bridge en desk](/docs/bridge-desk)).
 
 <Note>
 Als een aanroep faalt, begint het bericht met \`[Draeven]\` en noemt het de regel (poll-uren, optienaam, ontbrekend token). Lees die zin vóór je een wrapper toevoegt.
